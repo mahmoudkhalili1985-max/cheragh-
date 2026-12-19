@@ -70,16 +70,16 @@ export default function Home() {
         {/* ============ HERO ============ */}
         <section className="min-h-screen flex flex-col justify-end md:justify-center px-5 pb-20 pt-32 relative">
           <div className="pointer-events-none absolute inset-0 -z-[1] bg-[radial-gradient(ellipse_at_75%_50%,rgba(4,6,15,0.86)_0%,rgba(4,6,15,0.45)_45%,transparent_70%)] hidden md:block" />
-          <div ref={heroTextRef} className="w-full md:w-1/2 md:me-auto text-start md:ps-8" style={{ willChange: "transform, opacity" }}>
+          <div ref={heroTextRef} className="w-full md:w-1/2 md:me-auto text-center md:text-start md:ps-8" style={{ willChange: "transform, opacity" }}>
             <div className="chip border-[#f5c56b]/30 bg-[#f5c56b]/10 text-[#ffe3a8] mb-5">
               ✦ {brand.name || "گروه علمی چراغ"} — {brand.latin || "CHERAGH"}
             </div>
-            <h1 className="section-title max-w-4xl gradient-text drop-shadow-[0_0_40px_rgba(245,197,107,0.25)]">
+            <h1 className="section-title max-w-4xl mx-auto gradient-text drop-shadow-[0_0_40px_rgba(245,197,107,0.25)]">
               {h.heroTitle || "از زمین فراتر برو؛ جهان را دوباره کشف کن."}
             </h1>
             <p className="mt-5 text-lg md:text-2xl font-medium text-white/85">{h.heroSubtitle || "جایی برای پیوند علم، هنر، اندیشه و بی‌نهایت."}</p>
-            <p className="mt-4 max-w-2xl text-sm md:text-base leading-8 text-white/60">{h.heroText}</p>
-            <div className="mt-8 flex flex-wrap items-center justify-start gap-3">
+            <p className="mt-4 max-w-2xl mx-auto text-sm md:text-base leading-8 text-white/60">{h.heroText}</p>
+            <div className="mt-8 flex flex-wrap items-center justify-center md:justify-start gap-3">
               <button onClick={() => scrollTo("journey")} className="btn-gold">
                 {h.primaryCta || "ورود به دنیای اکتشاف"} <span>↓</span>
               </button>
@@ -87,7 +87,7 @@ export default function Home() {
                 {h.secondaryCta || "مشاهده رویدادهای آینده"}
               </Link>
             </div>
-            <div className="mt-10 flex items-center justify-start gap-2 text-xs text-white/45 animate-pulse">
+            <div className="mt-10 flex items-center justify-center md:justify-start gap-2 text-xs text-white/45 animate-pulse">
               <span className="w-5 h-8 rounded-full border border-white/30 flex items-start justify-center p-1"><span className="w-1 h-1.5 rounded-full bg-[#f5c56b]" /></span>
               با اسکرول به سفر فضایی بروید · روی سیارات کلیک کنید
             </div>
