@@ -27,9 +27,10 @@ export default function Home() {
       const vh = window.innerHeight || 1;
       const t = Math.min(1, y / (vh * 0.6));
       const ease = t * t * (3 - 2 * t);
-      // text slides to the right, planets (3D scene) already move via camera
-      el.style.transform = `translateX(${ease * 120}px)`;
-      el.style.opacity = String(1 - ease * 0.85);
+      // text comes toward the camera, then exits to the right of the camera and fades
+      const scale = 1 + ease * 0.6;
+      el.style.transform = `translateX(${ease * 160}px) scale(${scale})`;
+      el.style.opacity = String(1 - ease * 0.9);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
