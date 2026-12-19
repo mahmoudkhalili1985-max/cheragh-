@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { Link } from "react-router-dom";
 import SpaceJourney, { BodyInfo } from "../three/SpaceJourney";
 import { useApp } from "../context/AppContext";
@@ -12,10 +12,28 @@ export default function Home() {
   const [events, setEvents] = useState<any[]>([]);
   const [articles, setArticles] = useState<any[]>([]);
   const [body, setBody] = useState<BodyInfo | null>(null);
+  const heroTextRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     api("/api/events?type=upcoming").then((r) => r.ok && setEvents((r.events || []).slice(0, 3)));
     api("/api/articles").then((r) => r.ok && setArticles((r.articles || []).slice(0, 3)));
+  }, []);
+
+  useEffect(() => {
+    const el = heroTextRef.current;
+    if (!el) return;
+    const onScroll = () => {
+      const y = window.scrollY || 0;
+      const vh = window.innerHeight || 1;
+      const t = Math.min(1, y / (vh * 0.6));
+      const ease = t * t * (3 - 2 * t);
+      // text slides to the right, planets (3D scene) already move via camera
+      el.style.transform = `translateX(${ease * 120}px)`;
+      el.style.opacity = String(1 - ease * 0.85);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const onSelect = useCallback((b: BodyInfo) => setBody(b), []);
@@ -51,7 +69,7 @@ export default function Home() {
         {/* ============ HERO ============ */}
         <section className="min-h-screen flex flex-col justify-end md:justify-center px-5 pb-20 pt-32 relative">
           <div className="pointer-events-none absolute inset-0 -z-[1] bg-[radial-gradient(ellipse_at_75%_50%,rgba(4,6,15,0.86)_0%,rgba(4,6,15,0.45)_45%,transparent_70%)] hidden md:block" />
-          <div className="mx-auto max-w-6xl w-full text-center md:text-start md:max-w-2xl md:me-auto">
+          <div ref={heroTextRef} className="mx-auto max-w-6xl w-full text-center md:text-start md:max-w-2xl md:me-auto" style={{ willChange: "transform, opacity" }}>
           <Reveal>
             <div className="chip border-[#f5c56b]/30 bg-[#f5c56b]/10 text-[#ffe3a8] mb-5">
               ✦ {brand.name || "گروه علمی چراغ"} — {brand.latin || "CHERAGH"}
