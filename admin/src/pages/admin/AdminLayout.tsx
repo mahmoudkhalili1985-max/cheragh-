@@ -13,11 +13,11 @@ import ContentAdmin from "./ContentAdmin";
 
 const TABS = [
   { id: "dashboard", label: "نمای کلی", icon: "◈" },
-  { id: "events", label: "مدیریت رویدادها", icon: "◷" },
-  { id: "articles", label: "مدیریت مقالات", icon: "✎" },
-  { id: "users", label: "کاربران و رزروها", icon: "◉" },
-  { id: "payments", label: "پرداخت‌ها و لغوها", icon: "⬡" },
-  { id: "content", label: "محتوای سایت", icon: "✦" },
+  { id: "events", label: "رویدادها", icon: "◷" },
+  { id: "articles", label: "مقالات", icon: "✎" },
+  { id: "users", label: "کاربران", icon: "◉" },
+  { id: "payments", label: "پرداخت‌ها", icon: "⬡" },
+  { id: "content", label: "محتوا", icon: "✦" },
 ];
 
 export default function AdminLayout() {
@@ -81,7 +81,7 @@ export default function AdminLayout() {
             </div>
           </aside>
 
-          <main className="min-w-0 pb-20 lg:pb-0">
+          <main className="min-w-0 pb-20 lg:pb-0 overflow-x-hidden">
             {tab === "dashboard" && (
               <div className="space-y-6">
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -112,18 +112,18 @@ export default function AdminLayout() {
       </div>
 
       {/* Mobile bottom navigation (app-like) */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/10 bg-[#070d1f]/95 backdrop-blur-xl px-2 py-2">
-        <div className="flex items-center justify-around gap-1">
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/10 bg-[#070d1f]/95 backdrop-blur-xl px-1 py-2">
+        <div className="flex items-stretch justify-between gap-1">
           {TABS.map((t) => (
             <button
               key={t.id}
               onClick={() => setTab(t.id)}
-              className={`flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl text-[10px] font-bold transition-all ${
-                tab === t.id ? "text-[#f5c56b]" : "text-white/60"
+              className={`flex-1 flex flex-col items-center gap-0.5 px-1 py-1.5 rounded-xl text-[9px] font-bold transition-all ${
+                tab === t.id ? "text-[#f5c56b] bg-[#f5c56b]/10" : "text-white/60"
               }`}
             >
-              <span className="text-base">{t.icon}</span>
-              <span className="truncate max-w-[4.5rem]">{t.label}</span>
+              <span className="text-sm">{t.icon}</span>
+              <span className="truncate w-full text-center">{t.label}</span>
             </button>
           ))}
         </div>
