@@ -65,7 +65,7 @@ export default function AdminLayout() {
         </div>
 
         <div className="grid lg:grid-cols-[220px_1fr] gap-6">
-          <aside className="glass rounded-3xl p-3 h-fit lg:sticky lg:top-28">
+          <aside className="hidden lg:block glass rounded-3xl p-3 h-fit lg:sticky lg:top-28">
             <div className="flex lg:flex-col gap-1 overflow-x-auto">
               {TABS.map((t) => (
                 <button
@@ -81,7 +81,7 @@ export default function AdminLayout() {
             </div>
           </aside>
 
-          <main className="min-w-0">
+          <main className="min-w-0 pb-20 lg:pb-0">
             {tab === "dashboard" && (
               <div className="space-y-6">
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -110,6 +110,24 @@ export default function AdminLayout() {
           </main>
         </div>
       </div>
+
+      {/* Mobile bottom navigation (app-like) */}
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/10 bg-[#070d1f]/95 backdrop-blur-xl px-2 py-2">
+        <div className="flex items-center justify-around gap-1">
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              onClick={() => setTab(t.id)}
+              className={`flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl text-[10px] font-bold transition-all ${
+                tab === t.id ? "text-[#f5c56b]" : "text-white/60"
+              }`}
+            >
+              <span className="text-base">{t.icon}</span>
+              <span className="truncate max-w-[4.5rem]">{t.label}</span>
+            </button>
+          ))}
+        </div>
+      </nav>
     </div>
   );
 }
