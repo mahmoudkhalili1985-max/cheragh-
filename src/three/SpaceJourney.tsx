@@ -566,7 +566,7 @@ function Logo({
   const light = useRef<THREE.PointLight>(null);
   const start = useRef<number | null>(null);
   const energy = useRef(0);
-  const { camera, size } = useThree();
+  const { camera } = useThree();
 
   useFrame((state, dt) => {
     const t = state.clock.elapsedTime;
@@ -574,11 +574,14 @@ function Logo({
     const target = reduced ? 1 : Math.min(1, (t - start.current) / 1.8);
     energy.current += (target - energy.current) * Math.min(1, dt * 2.4);
     const e = smooth(Math.min(1, energy.current));
-    const mobile = size.width < 768;
-    const x = mobile ? 1.9 : -2.1;
-    const y = (mobile ? 2.75 : 0.5) + (mobile ? 0 : Math.sin(t * 0.9) * 0.1);
+    const mobile = window.innerWidth < 768;
+    const x = mobile ? 0 : -2.1;
+    const y = mobile ? 3 : (0.5 + Math.sin(t * 0.9) * 0.1);
     const s = mobile ? 0.42 + e * 0.06 : 0.74 + e * 0.26;
-    if (light.current) light.current.intensity = e * 11 * (0.94 + 0.06 * Math.sin(t * 2.2));
+    if (light.current) {
+      light.current.intensity = e * 11 * (0.94 + 0.06 * Math.sin(t * 2.2));
+      light.current.position.set(x, y, 1.2);
+    }
     if (plane.current) {
       plane.current.quaternion.copy(camera.quaternion);
       plane.current.scale.setScalar(s);

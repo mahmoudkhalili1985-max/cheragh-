@@ -1,0 +1,32 @@
+# استقرار چراغ روی Render: دو سرویس مجزا
+# 1) cheragh-site  : سایت اصلی (https://cheragh-site.onrender.com)
+# 2) cheragh-admin : پنل مدیریت (https://cheragh-admin.onrender.com)
+# پنل مدیریت درخواست‌های /api و /uploads را به سایت اصلی می‌فرستد، پس هر دو روی یک داده کار می‌کنند.
+# نکته: پلن رایگان دیسک دائمی ندارد؛ با هر دیپلوی/ری‌استارت، داده‌های SQLite و آپلودها از نو ساخته می‌شوند.
+services:
+  - type: web
+    name: cheragh-site
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: bun install && bun run build
+    startCommand: bun run start
+    healthCheckPath: /api/site
+    autoDeploy: true
+    envVars:
+      - key: ADMIN_PHONE
+        value: "09120000000"
+
+  - type: web
+    name: cheragh-admin
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: admin
+    buildCommand: bun install && bun run build
+    startCommand: bun run start
+    healthCheckPath: /api/site
+    autoDeploy: true
+    envVars:
+      - key: MAIN_SITE_URL
+        value: https://cheragh-site.onrender.com

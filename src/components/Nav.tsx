@@ -42,6 +42,7 @@ const links = [
 export default function Nav() {
   const { user, site } = useApp();
   const [open, setOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 768);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
@@ -53,6 +54,12 @@ export default function Nav() {
   }, []);
 
   useEffect(() => {
+    const onResize = () => setIsDesktop(window.innerWidth >= 768);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  useEffect(() => {
     setOpen(false);
   }, [location.pathname]);
 
@@ -61,12 +68,13 @@ export default function Nav() {
   return (
     <header className="fixed top-0 inset-x-0 z-50 px-3 md:px-6 pt-3 md:pt-5">
       <nav
-        className={`mx-auto max-w-6xl rounded-2xl md:rounded-full transition-all duration-500 flex items-center justify-between gap-2 px-3 md:px-5 py-2.5 ${
+        className={`relative mx-auto max-w-6xl rounded-2xl md:rounded-full transition-all duration-500 flex items-center gap-2 px-3 md:px-5 py-2.5 ${
           scrolled ? "glass-strong shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)]" : "bg-white/[0.03] backdrop-blur-md border border-white/10"
         }`}
+        style={{ justifyContent: isDesktop ? "space-between" : "center" }}
       >
-        <Link to="/" className="flex items-center gap-2.5 shrink-0">
-          <img src="/logo-light.png" alt="گروه علمی چراغ" className="h-11 md:h-12 w-auto drop-shadow-[0_0_14px_rgba(245,197,107,0.35)]" />
+        <Link to="/" className="flex items-center gap-2.5 shrink-0 z-10">
+          <img src="/logo-light.png" alt="گروه علمی چراغ" className="h-11 md:h-12 w-auto drop-shadow-[0_0_14px_rgba(245,197,107,0.35)] mx-auto block" />
           <span className="leading-tight">
             <span className="block text-sm md:text-base font-black text-white">{brand.name}</span>
             <span className="block text-[9px] md:text-[10px] tracking-[0.3em] text-[#f5c56b]/80" dir="ltr">
@@ -123,7 +131,7 @@ export default function Nav() {
 
         <button
           onClick={() => setOpen((v) => !v)}
-          className="lg:hidden w-10 h-10 rounded-xl glass flex items-center justify-center text-white"
+          className="lg:hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-xl glass flex items-center justify-center text-white z-10"
           aria-label="منو"
         >
           <div className="space-y-1.5">

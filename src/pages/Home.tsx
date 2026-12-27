@@ -81,7 +81,7 @@ export default function Home() {
           <Reveal delay={600}>
             <div className="mt-10 flex items-center justify-center md:justify-start gap-2 text-xs text-white/45 animate-pulse">
               <span className="w-5 h-8 rounded-full border border-white/30 flex items-start justify-center p-1"><span className="w-1 h-1.5 rounded-full bg-[#f5c56b]" /></span>
-              با اسکرول به سفر فضایی بروید · روی سیارات کلیک کنید
+              با اسکرول به سفر فضایی بروید
             </div>
           </Reveal>
           </div>

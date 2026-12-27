@@ -5,8 +5,15 @@ import { join, extname } from "node:path";
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import * as XLSX from "xlsx";
 
-seed();
-seedDemo();
+// When MAIN_SITE_URL is set (for example on Render), the panel works as an admin
+// front-end for the main site: /api and /uploads are forwarded to the main server,
+// so both use the same database and uploads. Otherwise it runs standalone.
+const MAIN_SITE_URL = (process.env.MAIN_SITE_URL || "").trim().replace(/\/+$/, "");
+
+if (!MAIN_SITE_URL) {
+  seed();
+  seedDemo();
+}
 
 const PORT = Number(process.env.PORT || 5175);
 const DIST = join(process.cwd(), "dist");
@@ -874,6 +881,24 @@ const server = Bun.serve({
   async fetch(req) {
     const url = new URL(req.url);
     const path = decodeURIComponent(url.pathname);
+
+    if (MAIN_SITE_URL && (path.startsWith("/api/") || path === "/api" || path.startsWith("/uploads/"))) {
+      const headers = new Headers(req.headers);
+      headers.delete("host");
+      headers.delete("content-length");
+      const init: RequestInit = { method: req.method, headers, redirect: "manual" };
+      if (req.method !== "GET" && req.method !== "HEAD") init.body = await req.arrayBuffer();
+      try {
+        const upstream = await fetch(MAIN_SITE_URL + url.pathname + url.search, init);
+        const outHeaders = new Headers(upstream.headers);
+        outHeaders.delete("content-encoding");
+        outHeaders.delete("content-length");
+        return new Response(upstream.body, { status: upstream.status, headers: outHeaders });
+      } catch (e) {
+        console.error("[proxy error]", url.pathname, e);
+        return fail("ارتباط با سرور اصلی سایت برقرار نشد. چند لحظه بعد دوباره تلاش کنید.", 502);
+      }
+    }
 
     if (path.startsWith("/api/") || path === "/api") {
       const ctx: Ctx = { req, url, params: {}, user: currentUser(req) };
